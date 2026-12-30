@@ -83,6 +83,18 @@ function extractVideoUrl(data) {
 
   return null;
 }
+function extractYouTubeId(url) {
+  try {
+    const u = new URL(url);
+    if (u.hostname.includes("youtu.be")) return u.pathname.replace("/", "").trim();
+    if (u.searchParams.get("v")) return u.searchParams.get("v").trim();
+    const parts = u.pathname.split("/").filter(Boolean);
+    const idx = parts.findIndex((p) => p === "shorts" || p === "embed" || p === "v");
+    return idx !== -1 && parts[idx + 1] ? parts[idx + 1].trim() : null;
+  } catch {
+    return null;
+  }
+}
 
 async function triggerDirectDownload(fileUrl, platform = "video") {
   const fileName = `${platform}_${Date.now()}.mp4`;
