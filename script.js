@@ -141,7 +141,7 @@ async function fetchVideoData(targetUrl) {
     if (!videoId) throw new Error("Could not extract YouTube ID.");
     host = YOUTUBE_API_HOST;
     key = YOUTUBE_API_KEY;
-    endpoint = `https://${host}/dl?id=${encodeURIComponent(videoId)}&cgeo=IN`;
+    endpoint = `https://${host}/dl?id=${encodeURIComponent(videoId)}`;
   }
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 30000);
