@@ -57,9 +57,26 @@ function extractVideoUrl(data) {
     "hd",
     "sd"
   ];
+
   for (const field of directFields) {
     if (typeof data[field] === "string" && data[field].startsWith("http")) {
       return data[field];
+    }
+  }
+
+  if (Array.isArray(data.original)) {
+    for (const item of data.original) {
+      if (!item || typeof item !== "object") continue;
+      const ext = String(item.extension || item.ext || "").toLowerCase();
+      const candidate =
+        item.url || item.download_url || item.downloadUrl || item.link || item.video_url || item.videoUrl;
+      if (
+        typeof candidate === "string" &&
+        candidate.startsWith("http") &&
+        (ext === "mp4" || item.type === "video" || candidate.includes(".mp4"))
+      ) {
+        return candidate;
+      }
     }
   }
 
@@ -73,66 +90,28 @@ function extractVideoUrl(data) {
     data.result,
     data.data
   ];
-  for (const arr of mediaArrays) {
-    if (Array.isArray(arr) && arr.length > 0) {
-      const mp4Items = arr.filter((item) => {
-        if (!item || typeof item !== "object") return false;
-        const ext = (item.extension || item.ext || item.type || item.mimeType || "").toLowerCase();
-        return ext.includes("mp4") || ext.includes("video");
-      });
 
-      const candidates = mp4Items.length > 0 ? mp4Items : arr;
-      for (const item of candidates) {
-        if (typeof item === "string" && item.startsWith("http")) return item;
-        if (item && typeof item === "object") {
-          const itemUrl =
-            item.url ||
-            item.download_url ||
-            item.downloadUrl ||
-            item.link ||
-            item.video_url ||
-            item.videoUrl;
-          if (typeof itemUrl === "string" && itemUrl.startsWith("http")) {
-            return itemUrl;
-          }
-        }
+  for (const arr of mediaArrays) {
+    if (!Array.isArray(arr) || arr.length === 0) continue;
+    for (const item of arr) {
+      if (!item || typeof item !== "object") continue;
+      const candidate =
+        item.url || item.download_url || item.downloadUrl || item.link || item.video_url || item.videoUrl;
+      if (typeof candidate === "string" && candidate.startsWith("http")) {
+        return candidate;
       }
     }
   }
 
-  if (data.data && typeof data.data === "object" && !Array.isArray(data.data)) {
+  if (data.data && typeof data.data === "object") {
     return extractVideoUrl(data.data);
   }
-  if (data.result && typeof data.result === "object" && !Array.isArray(data.result)) {
+
+  if (data.result && typeof data.result === "object") {
     return extractVideoUrl(data.result);
   }
 
   return null;
-}
-
-function extractYouTubeId(url) {
-  try {
-    const u = new URL(url);
-    let candidate = null;
-
-    if (u.hostname.includes("youtu.be")) {
-      candidate = u.pathname.replace(/^\/+/, "").split("/")[0];
-    } else if (u.searchParams.get("v")) {
-      candidate = u.searchParams.get("v");
-    } else {
-      const parts = u.pathname.split("/").filter(Boolean);
-      const idx = parts.findIndex((p) => p === "shorts" || p === "embed" || p === "v" || p === "live");
-      if (idx !== -1 && parts[idx + 1]) {
-        candidate = parts[idx + 1];
-      }
-    }
-
-    if (!candidate) return null;
-    const cleanId = candidate.trim().split(/[?&/#]/)[0];
-    return /^[a-zA-Z0-9_-]{11}$/.test(cleanId) ? cleanId : null;
-  } catch {
-    return null;
-  }
 }
 
 async function triggerDirectDownload(fileUrl, platform = "video") {
