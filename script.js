@@ -131,8 +131,18 @@ async function triggerDirectDownload(fileUrl, platform = "video") {
 }
 
 async function fetchVideoData(targetUrl) {
-  const endpoint = `https://${RAPIDAPI_HOST}/fetch?url=${encodeURIComponent(targetUrl)}`;
+    const isYouTube = targetUrl.includes("youtube.com") || targetUrl.includes("youtu.be");
+  let host = RAPIDAPI_HOST;
+  let key = RAPIDAPI_KEY;
+  let endpoint = `https://${host}/fetch?url=${encodeURIComponent(targetUrl)}`;
 
+  if (isYouTube) {
+    const videoId = extractYouTubeId(targetUrl);
+    if (!videoId) throw new Error("Could not extract YouTube ID.");
+    host = YOUTUBE_API_HOST;
+    key = YOUTUBE_API_KEY;
+    endpoint = `https://${host}/dl?id=${encodeURIComponent(videoId)}`;
+  }
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), 30000);
 
@@ -140,9 +150,12 @@ async function fetchVideoData(targetUrl) {
     const response = await fetch(endpoint, {
       method: "GET",
       headers: {
-        "x-rapidapi-host": RAPIDAPI_HOST,
-        "x-rapidapi-key": RAPIDAPI_KEY,
+        "x-rapidapi-host": host,
+        "x-rapidapi-key": key,
       },
+      signal: controller.signal,
+    });
+
       signal: controller.signal,
     });
 
