@@ -1,1 +1,312 @@
+/* ==========================================================================
+   All in One Video Downloader - Red & White Theme Stylesheet
+   ========================================================================== */
+
+:root {
+  --bg-top: #fff5f5;
+  --bg-mid: #ffffff;
+  --bg-bottom: #ffe4e6;
+  --surface: #ffffff;
+  --surface-tint: #fef2f2;
+  --border-soft: #fecaca;
+  --border-badge: #fca5a5;
+  --border-input: #e5e7eb;
+
+  --red-primary: #dc2626;
+  --red-hover: #b91c1c;
+  --red-dark: #991b1b;
+  --red-disabled: #f87171;
+  --red-ring: rgba(220, 38, 38, 0.14);
+  --red-shadow: rgba(220, 38, 38, 0.12);
+  --header-shadow: rgba(220, 38, 38, 0.25);
+
+  --text-main: #1f2937;
+  --text-muted: #6b7280;
+  --text-status: #374151;
+  --success: #15803d;
+  --error: #dc2626;
+
+  --radius-card: 20px;
+  --radius-input: 12px;
+  --radius-pill: 999px;
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background: linear-gradient(135deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Header */
+header {
+  position: relative;
+  background: linear-gradient(90deg, var(--red-hover) 0%, var(--red-primary) 50%, var(--red-hover) 100%);
+  color: var(--surface);
+  text-align: center;
+  padding: 22px 18px;
+  box-shadow: 0 4px 16px var(--header-shadow);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+header h1 {
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+/* Main Layout */
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px;
+}
+
+/* Downloader Card */
+.card {
+  width: 100%;
+  max-width: 700px;
+  background: var(--surface);
+  border: 2px solid var(--border-soft);
+  border-radius: var(--radius-card);
+  padding: 38px 30px;
+  box-shadow:
+    0 20px 44px var(--red-shadow),
+    0 2px 8px rgba(15, 23, 42, 0.04);
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  box-shadow:
+    0 24px 52px rgba(220, 38, 38, 0.16),
+    0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+/* Supported Platforms Section */
+.platforms-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--red-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  margin-bottom: 12px;
+}
+
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-tint);
+  color: var(--red-primary);
+  border: 1px solid var(--border-badge);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  user-select: none;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.badge:hover {
+  background: var(--red-primary);
+  color: var(--surface);
+  border-color: var(--red-primary);
+  transform: translateY(-1px);
+}
+
+/* Input & Button Group */
+.input-group {
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+}
+
+.input-group input[type="url"],
+.input-group input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 15px 18px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-main);
+  background: var(--surface);
+  border: 2px solid var(--border-input);
+  border-radius: var(--radius-input);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.input-group input::placeholder {
+  color: #9ca3af;
+}
+
+.input-group input:hover {
+  border-color: #d1d5db;
+}
+
+.input-group input:focus {
+  border-color: var(--red-primary);
+  box-shadow: 0 0 0 4px var(--red-ring);
+  background: #fffdfd;
+}
+
+/* Primary Download Button */
+.input-group button,
+#downloadBtn {
+  flex: 0 0 auto;
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  letter-spacing: 0.3px;
+  color: var(--surface);
+  background: var(--red-primary);
+  border: 2px solid var(--red-primary);
+  border-radius: var(--radius-input);
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.25);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+.input-group button:hover:not(:disabled),
+#downloadBtn:hover:not(:disabled) {
+  background: var(--red-hover);
+  border-color: var(--red-hover);
+  box-shadow: 0 8px 20px rgba(185, 28, 28, 0.32);
+}
+
+.input-group button:active:not(:disabled),
+#downloadBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.input-group button:focus-visible,
+#downloadBtn:focus-visible {
+  outline: 3px solid var(--red-ring);
+  outline-offset: 2px;
+}
+
+.input-group button:disabled,
+#downloadBtn:disabled {
+  background: var(--red-disabled);
+  border-color: var(--red-disabled);
+  box-shadow: none;
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+/* Status & Helper Notes */
+#status {
+  margin-top: 18px;
+  min-height: 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-status);
+  word-break: break-word;
+}
+
+#status.error {
+  color: var(--error);
+}
+
+#status.success {
+  color: var(--success);
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Footer */
+footer {
+  background: var(--surface);
+  border-top: 2px solid var(--border-soft);
+  text-align: center;
+  padding: 16px 20px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--red-hover);
+  letter-spacing: 0.2px;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 640px) {
+  main {
+    padding: 20px 12px;
+  }
+
+  .card {
+    padding: 28px 18px;
+    border-radius: 16px;
+  }
+
+  .input-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .input-group button,
+  #downloadBtn {
+    width: 100%;
+    padding: 14px 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  header {
+    padding: 18px 12px;
+  }
+
+  .badge {
+    font-size: 0.78rem;
+    padding: 5px 11px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
