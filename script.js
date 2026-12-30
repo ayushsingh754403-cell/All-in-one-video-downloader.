@@ -4,6 +4,8 @@
 // ==========================================
 const RAPIDAPI_HOST = "instagram-downloader-download-instagram-videos-stories1.p.rapidapi.com";
 const RAPIDAPI_KEY = "c254b0f515mshf55c530c4f26d36p12d429jsnaada8b160b33";
+const YOUTUBE_API_HOST = "yt-api.p.rapidapi.com";
+const YOUTUBE_API_KEY = "c254b0f515mshf55c530c4f26d36p12d429jsnaada8b160b33";
 
 // DOM Elements
 const urlInput = document.getElementById("videoUrl");
