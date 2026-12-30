@@ -174,7 +174,7 @@
 </head>
 <body>
   <header>
-    <h1>ऑल इन वन वीडियो डाउनलोडर</h1>
+    <h1>All in One Video Downloader</h1>
   </header>
 
   <main>
@@ -193,14 +193,14 @@
         <input
           type="url"
           id="videoUrl"
-          placeholder="यहाँ वीडियो का लिंक पेस्ट करें..."
+          placeholder="Paste the video link here"
           autocomplete="off"
         />
         <button id="downloadBtn">Download</button>
       </div>
 
       <div id="status"></div>
-      <p class="note">Download बटन दबाते ही वीडियो सीधे डाउनलोड होना शुरू हो जाएगा।</p>
+      <p class="note">Download Your video will start downloading directly as soon as you click Download</p>
     </div>
   </main>
 
@@ -282,14 +282,14 @@
       const targetUrl = urlInput.value.trim();
 
       if (!targetUrl || !targetUrl.startsWith("http")) {
-        setStatus("कृपया एक सही वीडियो लिंक डालें।", "error");
+        setStatus("Please enter a valid video link", "error");
         urlInput.focus();
         return;
       }
 
       downloadBtn.disabled = true;
       downloadBtn.textContent = "Downloading...";
-      setStatus("वीडियो लिंक निकाला जा रहा है, कृपया प्रतीक्षा करें...");
+      setStatus("Fetching video link, please wait");
 
       try {
         const endpoint = `https://${RAPIDAPI_HOST}/fetch?url=${encodeURIComponent(targetUrl)}`;
@@ -309,13 +309,13 @@
 
         const mediaUrl = extractVideoUrl(data);
         if (!mediaUrl) {
-          throw new Error("इस लिंक से वीडियो नहीं मिल पाया। दूसरा लिंक ट्राई करें।");
+          throw new Error("Could not find a video for this link Try another link");
         }
 
-        setStatus("डाउनलोड शुरू हो गया है!", "success");
+        setStatus("Download has started", "success");
         await triggerDirectDownload(mediaUrl);
       } catch (err) {
-        setStatus("एरर: " + err.message, "error");
+        setStatus("Error: " + err.message, "error");
       } finally {
         downloadBtn.disabled = false;
         downloadBtn.textContent = "Download";
