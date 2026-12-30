@@ -156,9 +156,6 @@ async function fetchVideoData(targetUrl) {
       signal: controller.signal,
     });
 
-      signal: controller.signal,
-    });
-
     const text = await response.text();
     let data;
     try {
